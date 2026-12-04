@@ -1,18 +1,22 @@
-# Donut Manager 2.0
+# Donut Manager 2.2
 
 A Java Edition account manager for servers you own or where automated clients are explicitly allowed. Built around the Mineflayer Git revision used by NotIND/donut-manager 1.0.0. This clean-source release replaces the dashboard/backend, retains standard Microsoft device sign-in and optional authorized SOCKS5, and uses same-origin HTTP polling instead of Socket.IO. No Bedrock support, AFK-check bypass, anti-cheat bypass, provider-block bypass or proxy rotation is included. Server kicks and proxy denials stop the bot; respect the destination server's rules.
 
 ## What's new
 
-- Responsive dark dashboard, profile search/status filters, rename, bulk start/stop.
+- Black and graphite dashboard with high-contrast lime accents, responsive account cards, profile search/status filters, rename, bulk start/stop.
 - Per-profile requested view distance: integer 2–32 chunks, default 12; save while offline or apply to online clients using `bot.setSettings({viewDistance: n})`. Saved preferences reapply on reconnect/spawn. Actual chunk delivery is limited by the server.
-- Read-only **server view distance** and **server simulation distance** from login and subsequent server packets. Unknown values are shown as not reported. Simulation distance is NOT a client setting; changing it requires server-side authority (e.g. Paper's server API).
-- Host CPU, RAM, process RSS and manager uptime; per-profile ping, health, hunger, coordinates, uptime, connection/drop/retry counts. Unsupported telemetry shows `—`. CPU/RAM represent the OS as reported by Node, not necessarily a container's quota.
-- Independent chat (latest 200 messages per profile, in memory), manual sneak toggle and saved preferences.
+- Read-only **server view distance** and **server simulation distance** from login and subsequent server packets. For `donutsmp.net` and its subdomains, the dashboard also shows a user-specified 7-chunk simulation reference; actual server packet values are displayed separately under Reported, including when they differ from 7. Other servers show packet telemetry only. Unknown reported values are shown as not reported. Simulation distance is NOT a client setting; changing it requires server-side authority (e.g. Paper's server API).
+- Host CPU, RAM, process RSS and manager uptime; per-profile ping, health, hunger, uptime, connection/drop/retry counts. Unsupported telemetry shows `—`. CPU/RAM represent the OS as reported by Node, not necessarily a container's quota.
+- Full-screen mobile chat and large desktop chat console with a persistent composer, readable timestamps, outgoing-message highlighting, jump-to-latest and scroll-position preservation (latest 200 messages per profile, in memory). Coordinates are no longer displayed in the dashboard. Manual sneak toggle and saved preferences.
 - Microsoft sign-in via official device-code dialog; no Microsoft passwords requested. Each simultaneously connected profile requires its own licensed Java account.
 - Automatic 2–6 second reconnect for supported unexpected network losses, with countdown. No retry limit while enabled for those failures. Manual stop, kicks, auth/protocol errors and proxy negotiation failures stop instead. Explicitly start desired bots after a manager restart.
 - Activity alerts, optional browser notifications (permission and open dashboard required), local private backup command, Ubuntu systemd setup.
 - HTTPS plus random admin password for public Ubuntu mode, loopback-only local mode on Termux/Windows, host/origin checks and request-header protection. Proxy credentials and device codes are excluded from ordinary state responses.
+
+## Upgrade from 2.0 or 2.1
+
+This release updates the dashboard and distance display logic, not the account database. On an existing 2.0 or 2.1 installation, back up private data locally, stop the running manager, replace the tracked `src/` and `public/` files and documentation/package metadata, and restart using the existing launch method. Keep `data/`, credentials, authentication caches and TLS files private and unchanged. Do not run two instances on the same port.
 
 ## Publish to your GitHub repository
 
@@ -148,7 +152,7 @@ The startup script installs updated dependencies if needed. If the pull fails, i
 - **npm not found:** start.sh can provision a project-local Node runtime on supported Ubuntu architectures. For manual commands: `export PATH="$PWD/.runtime/node/bin:$PATH"` from the project folder. Termux uses `pkg install nodejs-lts`; Windows uses Node LTS from winget.
 - **Dashboard can't open:** check service status and logs, confirm correct port and AWS-assigned IPv4, allow only trusted inbound IPs, verify HTTPS fingerprint. The project does not manage VPN routing.
 - **Authentication failure:** verify a licensed Java account and retry the official device login manually. Check version compatibility. No live Microsoft login was tested for this release.
-- **Simulation distance not reported:** server/protocol may omit it; the manager never substitutes the requested view distance for simulation distance.
+- **Simulation distance not reported:** server/protocol may omit it; the manager never substitutes the requested view distance for simulation distance. The DonutSMP 7-chunk reference is not independently verified and is not a server-reported value.
 
 ## Tests and known limitations
 

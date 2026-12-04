@@ -1,3 +1,20 @@
+# Donut Manager 2.2 — simulation display update
+
+- Node.js v22.16.0: 13/13 automated tests passed (12 existing tests plus a new simulation reference regression test).
+- The new test verifies DonutSMP reference of 7 chunks, independent actual telemetry of 4 or 7, unreported telemetry, host changes, and no reference for unrelated servers.
+- Browser JavaScript syntax check passed. The revised display has not been retested in a live browser or on a live Minecraft server.
+- The 7-chunk reference is user-supplied, not an independently verified server setting. It cannot change server-side simulation distance.
+- Full-screen chat, black theme, launch scripts and private account data format are unchanged from 2.1.
+
+## Previous release testing (2.1)
+
+# Donut Manager 2.1 — UI revision tests
+
+- All 12 existing automated Node tests passed again on this revision. Backend source and launchers unchanged.
+- Chromium with mocked HTTP responses: 320 × 640, 390 × 844 and 1280 × 900 viewports passed dashboard overflow checks, coordinate removal, server-reported simulation distance display, chat opening, composer visibility, scroll retention through polling, jump-to-latest, message submission and closing.
+- Browser-rendered mobile dashboard and chat screenshots visually reviewed. Mock tests do not verify real Minecraft chat or physical Android keyboard behavior.
+- The following 2.0 testing report is retained for backend and deployment context; its earlier browser limitation is superseded by the mocked Chromium UI tests above.
+
 # Testing report — 2.0.0 source release
 
 ## Passed in the build environment
